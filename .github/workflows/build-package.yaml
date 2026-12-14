@@ -15,11 +15,11 @@ jobs:
           - ubuntu-26.04-arm
     steps:
     - name: checkout
-      uses: canonical/identity-credentials-workflows/.github/actions/prepare@v3.2.0
+      uses: canonical/identity-credentials-workflows/.github/actions/prepare@v3.3.0
       with:
         workflows-ref: v3.2.0
     - name: Set up Go and Python toolchains
-      uses: canonical/identity-credentials-workflows/.github/actions/setup-toolchains@v3.2.0
+      uses: canonical/identity-credentials-workflows/.github/actions/setup-toolchains@v3.3.0
       with:
         toolchains: go python
         go-version: latest
