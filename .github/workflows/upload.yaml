@@ -32,11 +32,14 @@ jobs:
       - name: Build wheel
         run: uv build --wheel
 
+      - name: Retag wheel as manylinux
+        run: uv tool run --with patchelf auditwheel repair --plat "manylinux_2_34_$(uname -m)" --wheel-dir wheelhouse dist/*.whl
+
       - name: Upload wheel
         uses: actions/upload-artifact@v4
         with:
           name: wheel-${{ matrix.runner }}
-          path: dist/*.whl
+          path: wheelhouse/*.whl
           if-no-files-found: error
 
   build-sdist:
@@ -66,6 +69,11 @@ jobs:
     needs: [build-wheel, build-sdist]
     runs-on: ubuntu-latest
     steps:
+      - name: Check out repository
+        uses: canonical/identity-credentials-workflows/.github/actions/prepare@v3.2.0
+        with:
+          workflows-ref: v3.2.0
+
       - name: Set up Python toolchain
         uses: canonical/identity-credentials-workflows/.github/actions/setup-toolchains@v3.2.0
         with:

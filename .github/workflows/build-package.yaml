@@ -25,3 +25,5 @@ jobs:
         go-version: latest
     - name: Build wheel
       run: uv build --wheel
+    - name: Retag wheel as manylinux
+      run: uv tool run --with patchelf auditwheel repair --plat "manylinux_2_34_$(uname -m)" --wheel-dir wheelhouse dist/*.whl
