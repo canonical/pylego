@@ -32,7 +32,6 @@ jobs:
       - name: Build wheel
         run: uv build --wheel
 
-      # PyPI rejects plain linux_* platform tags; lego.so only needs glibc >= 2.34.
       - name: Retag wheel as manylinux
         run: uv tool run --with patchelf auditwheel repair --plat "manylinux_2_34_$(uname -m)" --wheel-dir wheelhouse dist/*.whl
 
